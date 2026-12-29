@@ -87,6 +87,190 @@
         "Inclusive Workplace: An opportunity to work in an organization that values diversity, teamwork, and equal opportunity."
       ],
       "email": "peopleandculture@lersha.com"
+    },
+    {
+      "id": "sample-1",
+      "title": "Sample: Senior Agronomist",
+      "location": "Addis Ababa, Ethiopia",
+      "type": "Full-time",
+      "deadline": "2027-01-15",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.\n\nA longer overview like this one shows how two or more paragraphs look on the job page, above the lists of responsibilities and qualifications.",
+      "responsibilities": [
+        "1. First group",
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "2. Second group",
+        "Sample responsibility three",
+        "Sample responsibility four"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-2",
+      "title": "Sample: Field Officer",
+      "location": "Asella, Ethiopia",
+      "type": "Contract",
+      "deadline": "2027-01-20",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.",
+      "responsibilities": [
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "Sample responsibility three"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-3",
+      "title": "Sample: Mobile App Developer",
+      "location": "Addis Ababa, Ethiopia",
+      "type": "Full-time",
+      "deadline": "2027-01-25",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.",
+      "responsibilities": [
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "Sample responsibility three"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-4",
+      "title": "Sample: Monitoring, Evaluation, Research and Learning Analyst (Climate-Smart Agriculture Programme)",
+      "location": "Addis Ababa, Ethiopia, with travel to project areas",
+      "type": "Full-time",
+      "deadline": "2027-01-31",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.\n\nA longer overview like this one shows how two or more paragraphs look on the job page, above the lists of responsibilities and qualifications.",
+      "responsibilities": [
+        "1. First group",
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "2. Second group",
+        "Sample responsibility three",
+        "Sample responsibility four"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-5",
+      "title": "Sample: Agent Network Coordinator",
+      "location": "Hawassa, Ethiopia",
+      "type": "Full-time",
+      "deadline": "2027-02-05",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.",
+      "responsibilities": [
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "Sample responsibility three"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-6",
+      "title": "Sample: Finance Intern",
+      "location": "Addis Ababa, Ethiopia",
+      "type": "Internship",
+      "deadline": "2027-02-10",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.",
+      "responsibilities": [
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "Sample responsibility three"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-7",
+      "title": "Sample: Mechanization Service Coordinator",
+      "location": "Bahir Dar, Ethiopia",
+      "type": "Contract",
+      "deadline": "2027-02-15",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.",
+      "responsibilities": [
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "Sample responsibility three"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "email": "sample@example.com"
+    },
+    {
+      "id": "sample-8",
+      "title": "Sample: Graphic Designer",
+      "location": "Remote, Ethiopia",
+      "type": "Part-time",
+      "deadline": "2027-02-28",
+      "status": "open",
+      "overview": "This is a sample opening used to test the website. It is not a real vacancy. Please do not apply.",
+      "responsibilities": [
+        "Sample responsibility one",
+        "Sample responsibility two",
+        "Sample responsibility three"
+      ],
+      "qualifications": [
+        "Sample qualification one",
+        "Sample qualification two"
+      ],
+      "offer": [
+        "Sample benefit one",
+        "Sample benefit two"
+      ],
+      "email": "sample@example.com"
     }
   ]
 }
