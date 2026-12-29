@@ -229,23 +229,23 @@ section[id],footer{scroll-margin-top:110px}
   <h2 class="reveal">{{t.storiesTitle}}</h2>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
     <figure class="reveal" style="margin: 0; border-radius: var(--r-m); overflow: hidden; background: #EEF6EE; display: flex; flex-direction: column">
-      <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DCEADD; display: flex; align-items: center; justify-content: center; color: #1E2B1F">{{t.photo}}</div>
+      <img src="assets/story-asnakech.jpg" alt="{{t.stories.0.alt}}" width="960" height="720" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
       <div style="flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 16px">
         <blockquote style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600">{{t.stories.0.quote}}</blockquote>
         <figcaption style="margin-top: auto; color: #49564A"><strong style="color: #377137">{{t.stories.0.who}}</strong><br>{{t.stories.0.detail}}</figcaption>
       </div>
     </figure>
     <figure class="reveal" style="margin: 0; border-radius: var(--r-m); overflow: hidden; background: #EEF6EE; display: flex; flex-direction: column">
-      <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DCEADD; display: flex; align-items: center; justify-content: center; color: #1E2B1F">{{t.photo}}</div>
+      <img src="assets/story-kurabachew.jpg" alt="{{t.stories.1.alt}}" width="960" height="720" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
       <div style="flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 16px">
         <blockquote style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600">{{t.stories.1.quote}}</blockquote>
         <figcaption style="margin-top: auto; color: #49564A"><strong style="color: #377137">{{t.stories.1.who}}</strong><br>{{t.stories.1.detail}}</figcaption>
       </div>
     </figure>
     <figure class="reveal" style="margin: 0; border-radius: var(--r-m); overflow: hidden; background: #EEF6EE; display: flex; flex-direction: column">
-      <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DCEADD; display: flex; align-items: center; justify-content: center; color: #1E2B1F">{{t.photo}}</div>
+      <img src="assets/story-agent.jpg" alt="{{t.stories.2.alt}}" width="960" height="720" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
       <div style="flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-        <blockquote style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600">{{t.stories.2.quote}}</blockquote>
+        <p style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600">{{t.stories.2.quote}}</p>
         <figcaption style="margin-top: auto; color: #49564A"><strong style="color: #377137">{{t.stories.2.who}}</strong><br>{{t.stories.2.detail}}</figcaption>
       </div>
     </figure>
@@ -269,23 +269,23 @@ section[id],footer{scroll-margin-top:110px}
       <div class="track" style="animation-play-state: {{playState}}">
         <ul>
           <li>Dashen Bank<span aria-hidden="true" style="background-image: url(assets/partner-dashen.png)"></span></li>
-          <li>Awash Bank</li>
-          <li>Nib Bank</li>
+          <li>Awash Bank<span aria-hidden="true" style="background-image: url(assets/partner-awash.png)"></span></li>
+          <li>Nib Bank<span aria-hidden="true" style="background-image: url(assets/partner-nib.png)"></span></li>
           <li>Hibret Bank<span aria-hidden="true" style="background-image: url(assets/partner-hibret.png)"></span></li>
           <li>Cooperative Bank of Oromia<span aria-hidden="true" style="background-image: url(assets/partner-coop.png)"></span></li>
           <li>Siinqee Bank<span aria-hidden="true" style="background-image: url(assets/partner-siinqee.png)"></span></li>
-          <li>Nyala Insurance</li>
-          <li>NIB Insurance</li>
+          <li>Nyala Insurance<span aria-hidden="true" style="background-image: url(assets/partner-nyala.png)"></span></li>
+          <li>NIB Insurance<span aria-hidden="true" style="background-image: url(assets/partner-nibins.png)"></span></li>
         </ul>
         <ul aria-hidden="true">
           <li>Dashen Bank<span aria-hidden="true" style="background-image: url(assets/partner-dashen.png)"></span></li>
-          <li>Awash Bank</li>
-          <li>Nib Bank</li>
+          <li>Awash Bank<span aria-hidden="true" style="background-image: url(assets/partner-awash.png)"></span></li>
+          <li>Nib Bank<span aria-hidden="true" style="background-image: url(assets/partner-nib.png)"></span></li>
           <li>Hibret Bank<span aria-hidden="true" style="background-image: url(assets/partner-hibret.png)"></span></li>
           <li>Cooperative Bank of Oromia<span aria-hidden="true" style="background-image: url(assets/partner-coop.png)"></span></li>
           <li>Siinqee Bank<span aria-hidden="true" style="background-image: url(assets/partner-siinqee.png)"></span></li>
-          <li>Nyala Insurance</li>
-          <li>NIB Insurance</li>
+          <li>Nyala Insurance<span aria-hidden="true" style="background-image: url(assets/partner-nyala.png)"></span></li>
+          <li>NIB Insurance<span aria-hidden="true" style="background-image: url(assets/partner-nibins.png)"></span></li>
         </ul>
       </div>
     </div>
@@ -293,20 +293,26 @@ section[id],footer{scroll-margin-top:110px}
     <div class="car">
       <div class="track back" style="animation-play-state: {{playState}}">
         <ul>
+          <li>Ministry of Agriculture<span aria-hidden="true" style="background-image: url(assets/partner-moa.png)"></span></li>
+          <li>World Bank</li>
+          <li>IFC<span aria-hidden="true" style="background-image: url(assets/partner-ifc.png)"></span></li>
           <li>UNICEF</li>
-          <li>KMD</li>
-          <li>Aggar</li>
-          <li>Senselet</li>
-          <li>EABC</li>
-          <li>Arsi University</li>
+          <li style="background: #1F6250; color: #FFFFFF">KMD<span aria-hidden="true" style="background-color: #1F6250; background-image: url(assets/partner-kmd.png)"></span></li>
+          <li>AGRA<span aria-hidden="true" style="background-image: url(assets/partner-agra.png)"></span></li>
+          <li>CIAT<span aria-hidden="true" style="background-image: url(assets/partner-ciat.png)"></span></li>
+          <li>EABC<span aria-hidden="true" style="background-image: url(assets/partner-eabc.png)"></span></li>
+          <li>Arsi University<span aria-hidden="true" style="background-image: url(assets/partner-arsi.png)"></span></li>
         </ul>
         <ul aria-hidden="true">
+          <li>Ministry of Agriculture<span aria-hidden="true" style="background-image: url(assets/partner-moa.png)"></span></li>
+          <li>World Bank</li>
+          <li>IFC<span aria-hidden="true" style="background-image: url(assets/partner-ifc.png)"></span></li>
           <li>UNICEF</li>
-          <li>KMD</li>
-          <li>Aggar</li>
-          <li>Senselet</li>
-          <li>EABC</li>
-          <li>Arsi University</li>
+          <li style="background: #1F6250; color: #FFFFFF">KMD<span aria-hidden="true" style="background-color: #1F6250; background-image: url(assets/partner-kmd.png)"></span></li>
+          <li>AGRA<span aria-hidden="true" style="background-image: url(assets/partner-agra.png)"></span></li>
+          <li>CIAT<span aria-hidden="true" style="background-image: url(assets/partner-ciat.png)"></span></li>
+          <li>EABC<span aria-hidden="true" style="background-image: url(assets/partner-eabc.png)"></span></li>
+          <li>Arsi University<span aria-hidden="true" style="background-image: url(assets/partner-arsi.png)"></span></li>
         </ul>
       </div>
     </div>
@@ -410,7 +416,7 @@ whoTitle:'Who we are', whoText:'Lersha, from Green Agro Solutions PLC, brings in
 tagline:'Making agriculture easy for everyone', visionTitle:'Our vision', vision:'To transform agriculture across Africa through integrated digital solutions.', missionTitle:'Our mission', mission:'To help African farmers prosper through digital solutions and integrated systems.',
 values:[{title:'Innovation',text:'We design practical, data-driven solutions with farmers.'},{title:'Delivery',text:'We act with urgency so that solutions reach the ground.'},{title:'Scale',text:'We build a sustainable business that can reach millions.'}],
 storiesTitle:'Stories from the field', photo:'Photo',
-stories:[{quote:'“[Farmer’s quote: what changed after getting inputs or a loan]”',who:'[Farmer name]',detail:'[Crop or livestock], [woreda]'},{quote:'“[Agent’s quote: how they help farmers in their area]”',who:'[Agent name]',detail:'Lersha agent, [woreda]'},{quote:'“[Partner’s quote: what working with Lersha made possible]”',who:'[Partner name]',detail:'[Role], [organisation]'}],
+stories:[{"quote": "“Receiving an SMS alert from Lersha about a prevalent pest and the preventative measures I should take has been incredibly helpful.”", "who": "Asnakech", "detail": "Farmer, Iteya, Arsi Zone, Oromia", "alt": "Asnakech smiling in a green field, holding freshly pulled plants"}, {"quote": "“Thanks to Lersha’s advisory and mechanization services, my farming practices have thrived.”", "who": "Kurabachew Balcha", "detail": "Farmer, moved from wheat to potatoes, beets and garlic", "alt": "Kurabachew Balcha outdoors, wearing a cap and a white scarf"}, {"quote": "Lersha agents register farmers and help them reach services like tractors and combine harvesters.", "who": "Lersha agents", "detail": "In the photo: an agent with farmer Asnakech", "alt": "A Lersha agent using a phone in a field next to farmer Asnakech"}],
 fName:'Name', mapTitle:'Find our office', mapLink:'Open in Google Maps', menu:'Menu', fTel:'Phone', fEmail:'Email', fRole:'Which describes you?', fMessage:'Message', fSend:'Send message', fNote:'Preview only: this form does not send yet.',
 contactTitle:'Work with Lersha', contactText:'Tell us who you are and what you need.', address:'Addis Ababa, Ethiopia'
 },
@@ -443,7 +449,7 @@ whoTitle:'ስለ እኛ', whoText:'Green Agro Solutions PLC የሚያቀርበ�
 tagline:'ግብርናን ለሁሉም ቀላል ማድረግ', visionTitle:'ራዕያችን', vision:'በተቀናጁ ዲጂታል መፍትሔዎች በመላው አፍሪካ ግብርናን መለወጥ።', missionTitle:'ተልዕኳችን', mission:'በዲጂታል መፍትሔዎችና በተቀናጁ ሥርዓቶች የአፍሪካ አርሶ አደሮች እንዲበለጽጉ መርዳት።',
 values:[{title:'ፈጠራ',text:'ከአርሶ አደሮች ጋር ተግባራዊና በመረጃ ላይ የተመሠረቱ መፍትሔዎችን እንነድፋለን።'},{title:'አፈጻጸም',text:'መፍትሔዎቹ መሬት ላይ እንዲደርሱ በፍጥነት እንሠራለን።'},{title:'ተደራሽነት',text:'ሚሊዮኖችን መድረስ የሚችል ዘላቂ ድርጅት እንገነባለን።'}],
 storiesTitle:'ከመስክ የመጡ ታሪኮች', photo:'ፎቶ',
-stories:[{quote:'“[የአርሶ አደሩ ቃል፦ ግብዓት ወይም ብድር ካገኙ በኋላ ምን ተለወጠ]”',who:'[የአርሶ አደር ስም]',detail:'[ሰብል ወይም እንስሳት]፣ [ወረዳ]'},{quote:'“[የወኪሉ ቃል፦ በአካባቢያቸው አርሶ አደሮችን እንዴት እንደሚረዱ]”',who:'[የወኪል ስም]',detail:'የ Lersha ወኪል፣ [ወረዳ]'},{quote:'“[የአጋር ቃል፦ ከ Lersha ጋር መሥራት ምን አስቻለ]”',who:'[የአጋር ስም]',detail:'[የሥራ ድርሻ]፣ [ድርጅት]'}],
+stories:[{"quote": "“ስለ ተስፋፋ ተባይ እና መውሰድ ስላለብኝ የመከላከያ እርምጃ ከ Lersha የደረሰኝ የSMS ማስጠንቀቂያ በጣም ጠቅሞኛል።”", "who": "አስናቀች", "detail": "አርሶ አደር፣ ኢተያ፣ አርሲ ዞን፣ ኦሮሚያ", "alt": "አስናቀች በአረንጓዴ ማሳ ውስጥ ፈገግ ብላ"}, {"quote": "“ለ Lersha የምክር እና የሜካናይዜሽን አገልግሎት ምስጋና ይግባውና የእርሻ ሥራዬ በጣም ተሻሽሏል።”", "who": "ኩራባቸው ባልቻ", "detail": "አርሶ አደር፣ ከስንዴ ወደ ድንች፣ ቀይ ሥር እና ነጭ ሽንኩርት የተሸጋገሩ", "alt": "ኩራባቸው ባልቻ ኮፍያና ነጭ ሻርፕ አድርገው"}, {"quote": "የ Lersha ወኪሎች አርሶ አደሮችን ይመዘግባሉ፤ እንደ ትራክተር እና ኮምባይነር ያሉ አገልግሎቶችን እንዲያገኙ ይረዷቸዋል።", "who": "የ Lersha ወኪሎች", "detail": "በፎቶው ላይ፦ ወኪል ከአርሶ አደር አስናቀች ጋር", "alt": "የ Lersha ወኪል በማሳ ውስጥ ከአርሶ አደር አስናቀች ጋር ስልክ ስትጠቀም"}],
 fName:'ስም', mapTitle:'ቢሯችንን ያግኙ', mapLink:'በ Google Maps ይክፈቱ', menu:'ማውጫ', fTel:'ስልክ', fEmail:'ኢሜይል', fRole:'እርስዎን የሚገልጸው የትኛው ነው?', fMessage:'መልእክት', fSend:'መልእክት ላክ', fNote:'ቅድመ እይታ ብቻ፦ ይህ ቅጽ ገና መልእክት አይልክም።',
 contactTitle:'ከ Lersha ጋር ይሥሩ', contactText:'ማንነትዎንና ፍላጎትዎን ይንገሩን።', address:'አዲስ አበባ፣ ኢትዮጵያ'
 },
@@ -476,7 +482,7 @@ whoTitle:'Waa’ee keenya', whoText:'Lersha, Green Agro Solutions PLC’n dhiyaa
 tagline:'Qonna nama hundaaf salphisuu', visionTitle:'Mul’ata keenya', vision:'Furmaata dijitaalaa qindaa’aadhaan qonna Afrikaa guutuu jijjiiruu.', missionTitle:'Ergama keenya', mission:'Furmaata dijitaalaa fi sirna qindaa’aadhaan qonnaan bultoonni Afrikaa akka badhaadhan gargaaruu.',
 values:[{title:'Kalaqa',text:'Qonnaan bultoota waliin furmaata qabatamaa fi odeeffannoo irratti hundaa’e qopheessina.'},{title:'Raawwii',text:'Furmaanni lafa akka ga’uuf ariitiin hojjenna.'},{title:'Babal’ina',text:'Daldala itti fufiinsa qabu kan miliyoonota bira ga’uu danda’u ijaarra.'}],
 storiesTitle:'Seenaa dirree irraa', photo:'Suuraa',
-stories:[{quote:'“[Yaada qonnaan bulaa: galtee ykn liqii erga argatee maaltu jijjiirame]”',who:'[Maqaa qonnaan bulaa]',detail:'[Midhaan ykn horii], [aanaa]'},{quote:'“[Yaada bakka bu’aa: qonnaan bultoota naannoo isaa akkamitti akka gargaaru]”',who:'[Maqaa bakka bu’aa]',detail:'Bakka bu’aa Lersha, [aanaa]'},{quote:'“[Yaada michuu: Lersha waliin hojjechuun maal dandeessise]”',who:'[Maqaa michuu]',detail:'[Gahee hojii], [dhaabbata]'}],
+stories:[{"quote": "“Ergaan akeekkachiisaa SMS Lersha irraa waa’ee ilbiisa babal’atee fi tarkaanfii ittisaa ani fudhachuu qabuu na gahe baay’ee na gargaareera.”", "who": "Asnaaqach", "detail": "Qonnaan bultuu, Itayyaa, Godina Arsii, Oromiyaa", "alt": "Asnaaqach oyruu magariisa keessatti seeqaa"}, {"quote": "“Tajaajila gorsaa fi makaanaayizeeshinii Lershaatiin hojiin qonnaa koo baay’ee fooyya’eera.”", "who": "Kuraabaachoo Baalchaa", "detail": "Qonnaan bulaa, qamadii irraa gara dinnichaa, hundee diimaa fi qullubbii adiitti ce’an", "alt": "Kuraabaachoo Baalchaa qoobii fi shaarpii adii uffatanii"}, {"quote": "Bakki bu’oonni Lersha qonnaan bultoota ni galmeessu; tajaajiloota akka tiraaktaraa fi kombaayinaraa akka argatanis ni gargaaru.", "who": "Bakka bu’oota Lersha", "detail": "Suuraa irratti: bakka buutuu tokko qonnaan bultuu Asnaaqach waliin", "alt": "Bakka buutuun Lersha oyruu keessatti qonnaan bultuu Asnaaqach waliin bilbila fayyadamtu"}],
 fName:'Maqaa', mapTitle:'Waajjira keenya argadhaa', mapLink:'Google Maps irratti bani', menu:'Baafata', fTel:'Bilbila', fEmail:'Iimeelii', fRole:'Isin kan ibsu isa kami?', fMessage:'Ergaa', fSend:'Ergaa ergi', fNote:'Agarsiisa qofa: unkaan kun ammatti ergaa hin ergu.',
 contactTitle:'Lersha waliin hojjedhaa', contactText:'Eenyu akka taatanii fi maal akka barbaaddan nutti himaa.', address:'Finfinnee, Itoophiyaa'
 }
