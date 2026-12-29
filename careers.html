@@ -180,15 +180,8 @@ section[id],footer{scroll-margin-top:110px}
       <article class="{{j.cls}}" id="{{j.id}}">
         <div class="jobtop">
           <div style="flex: 1 1 280px; min-width: 0"><h3 class="big">{{j.title}}</h3><p class="meta"><span>{{j.location}}</span><span>{{j.typeLabel}}</span><span>{{t.by}}: <strong style="color: #1E2B1F">{{j.date}}</strong></span></p></div>
-          <button type="button" class="btn line" aria-expanded="{{j.open}}" onClick="{{j.toggle}}">{{j.toggleLabel}}</button>
+          <a class="btn line" href="{{j.link}}" aria-label="{{j.viewLabel}}" onClick="{{j.leave}}">{{t.view}}</a>
         </div>
-        <sc-if value="{{j.open}}" hint-placeholder-val="{{false}}">
-          <div class="jobbody">
-            <div><h3 style="margin-bottom: 8px">{{t.o1}}</h3><p>{{j.overview}}</p></div>
-            <sc-if value="{{j.hasresponsibilities}}" hint-placeholder-val="{{true}}"><div><h3>{{t.o2}}</h3><ul><sc-for list="{{j.responsibilities}}" as="r" hint-placeholder-count="2"><li>{{r}}</li></sc-for></ul></div></sc-if><sc-if value="{{j.hasqualifications}}" hint-placeholder-val="{{true}}"><div><h3>{{t.o3}}</h3><ul><sc-for list="{{j.qualifications}}" as="r" hint-placeholder-count="2"><li>{{r}}</li></sc-for></ul></div></sc-if><sc-if value="{{j.hasoffer}}" hint-placeholder-val="{{true}}"><div><h3>{{t.o4}}</h3><ul><sc-for list="{{j.offer}}" as="r" hint-placeholder-count="2"><li>{{r}}</li></sc-for></ul></div></sc-if>
-            <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px"><div style="flex: 1 1 280px"><h3>{{t.o5}}</h3><p style="margin-top: 6px">{{t.how}} <strong>{{j.email}}</strong></p></div><a class="btn gold" href="{{j.mail}}">{{t.btn}}</a></div>
-          </div>
-        </sc-if>
       </article>
     </sc-for>
   </div>
@@ -220,7 +213,7 @@ section[id],footer{scroll-margin-top:110px}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440, "height":1700}}'>
 class Component extends DCLogic {
 componentDidMount() {
-fetch('data/openings.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => { const want = location.hash.slice(1); this.setState({ list: d.openings, job: want }); if (want) setTimeout(() => { const el = document.getElementById(want); if (el) el.scrollIntoView(); }, 300); }).catch(() => this.setState({ failed: true }));
+fetch('data/openings.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => { const want = location.hash.slice(1); this.setState({ list: d.openings, job: want }); if (want) setTimeout(() => { const el = document.getElementById(want); if (el) { el.scrollIntoView(); const a = el.querySelector('a'); if (a) a.focus({ preventScroll: true }); } }, 300); }).catch(() => this.setState({ failed: true }));
 if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const show = (el) => {
@@ -347,7 +340,7 @@ const open = !!(this.state && this.state.open);
 const st = this.state || {}, tt = Object.assign({}, copy[lang], CT[lang]);
 const now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 const when = (d) => { const x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : (lang === 'om' ? x.toLocaleDateString('en-GB') : x.toLocaleDateString(lang === 'am' ? 'am-ET' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })); };
-const jobs = (st.list || []).filter((j) => j.status === 'open' && j.deadline >= today).sort((x, y) => x.deadline < y.deadline ? -1 : 1).map((j) => { const on = st.job === j.id; return Object.assign({}, j, { open: on, cls: on ? 'job on' : 'job', typeLabel: tt.types[j.type] || j.type, date: when(j.deadline), toggleLabel: on ? tt.hide : tt.view, toggle: () => this.setState({ job: on ? '' : j.id }), hasresponsibilities: (j.responsibilities || []).length > 0, hasqualifications: (j.qualifications || []).length > 0, hasoffer: (j.offer || []).length > 0, mail: 'mailto:' + encodeURIComponent(j.email).replace('%40', '@') + '?subject=' + encodeURIComponent(j.title) }); });
+const jobs = (st.list || []).filter((j) => j.status === 'open' && j.deadline >= today).sort((x, y) => x.deadline < y.deadline ? -1 : 1).map((j) => { const on = st.job === j.id; return Object.assign({}, j, { open: on, cls: on ? 'job on' : 'job', typeLabel: tt.types[j.type] || j.type, date: when(j.deadline), viewLabel: tt.view + ': ' + j.title, link: 'job.html?id=' + encodeURIComponent(j.id), leave: () => { try { history.replaceState(null, '', '#' + j.id); } catch (e) {} } }); });
 return { langOpen, langName, langShort: { en: "EN", am: "አማ", om: "OM" }[lang], langLabel, langKey, langBlur, toggleLang: () => this.setState({ langOpen: !langOpen, open: false }), menuOpen: open, navClass: open ? 'open' : '', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }), lang, t: tt, jobs, message: st.failed ? tt.fail : (st.list && !jobs.length ? tt.none : ''), message2: st.failed ? '' : tt.none2, langs, playState: paused ? 'paused' : 'running', toggleLabel: paused ? copy[lang].play : copy[lang].pause, toggle: () => this.setState({ paused: !paused }) };
 }
 }
