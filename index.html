@@ -34,6 +34,14 @@ h3.big{font-size:clamp(20px,calc(14px + 2vw),28px);line-height:1.2;font-weight:8
 .body{margin:0;font-size:17px;color:var(--grey)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:3;background:#FFFFFF;padding:10px 14px}
 .top{position:sticky;top:12px;z-index:2;margin:12px max(12px,calc((100% - 1240px) / 2));padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(199,211,200,.6);box-sizing:border-box;border-radius:var(--r-m);box-shadow:0 6px 28px rgba(30,43,31,.10)}
+.lang{position:relative}.ls{display:none}
+.lang>button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s ease}
+.lang>button:hover,.lang>button[aria-expanded=true]{background:var(--mint)}
+.langs{position:absolute;right:0;top:calc(100% + 10px);z-index:4;min-width:190px;padding:8px;box-sizing:border-box;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-s);box-shadow:0 16px 40px rgba(30,43,31,.16);display:flex;flex-direction:column;gap:2px}
+.langs button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+.langs button:hover{background:var(--mint)}
+.langs button[aria-pressed=true]{color:var(--green);font-weight:700}
+.langs button svg{opacity:0}.langs button[aria-pressed=true] svg{opacity:1}
 .menu.btn{display:none}
 .top nav{display:flex;flex-wrap:wrap;gap:4px;font-weight:600}
 .top nav a{color:var(--ink);text-decoration:none;padding:10px 16px;border-radius:999px;transition:background .15s ease}
@@ -121,6 +129,9 @@ section[id],footer{scroll-margin-top:110px}
 @keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @media (max-width:999px){.top{position:static}.bento .tile{grid-column:1 / -1;min-height:0}.row{grid-template-columns:1fr}.row .btn{justify-self:start}.film{min-height:0;padding-top:80px;padding-bottom:104px}.sec{padding-top:80px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div:nth-child(odd){border-left:0;padding-left:0}}
 @media (max-width:599px){.menu.btn{display:inline-flex}.top{padding:10px 12px}.top nav{display:none;order:3;width:100%;flex-direction:column}.top nav.open{display:flex}.stats,.card,.tile{padding:24px 20px}.stats{gap:20px 16px}.stats>div:nth-child(even){padding-left:16px}.stats>div>:last-child{font-size:15px}.track li{width:168px;height:84px}}
+@media (max-width:999px){.top{position:relative}}
+@media (max-width:1099px){.menu.btn{display:inline-flex}.top nav{display:none;width:100%;flex-direction:column}.top nav.open{display:flex}.top{flex-wrap:wrap;gap:8px}.top>a:first-child{margin-right:auto}.top .lang{order:1}.top .menu{order:2}.top nav{order:3}}
+@media (max-width:599px){.lang>button{padding:0 8px;gap:6px}.ln{display:none}.ls{display:inline}}
 @media (max-width:599px) and (prefers-reduced-motion:reduce){.track ul{gap:12px}.track li{width:calc(50% - 6px)}}
 @media (prefers-reduced-motion:reduce){.hero-in>*,.stats{animation:none}.tile,.btn,.arrow{transition:none}.tile:hover,.btn:hover,.tile:hover .arrow{transform:none}.car .track{animation:none;width:auto}.track ul{flex-wrap:wrap;padding:0}.track ul[aria-hidden],.pause,.film>button{display:none}}
 </style>
@@ -132,12 +143,13 @@ section[id],footer{scroll-margin-top:110px}
   <a href="index.html" style="display: block; padding: 3px 0"><img src="assets/lersha-logo.png" alt="Lersha" width="128" height="39" style="display: block"></a>
   <button type="button" class="menu btn line small" aria-expanded="{{menuOpen}}" aria-controls="mainnav" onClick="{{toggleMenu}}">{{t.menu}}</button>
   <nav id="mainnav" class="{{navClass}}">
-    <a href="solutions.html" onClick="{{closeMenu}}">{{t.navServices}}</a><a href="#how" onClick="{{closeMenu}}">{{t.navHow}}</a><a href="#partners" onClick="{{closeMenu}}">{{t.navPartners}}</a><a href="#contact" onClick="{{closeMenu}}">{{t.navContact}}</a>
+    <a href="solutions.html" onClick="{{closeMenu}}">{{t.navServices}}</a><a href="#how" onClick="{{closeMenu}}">{{t.navHow}}</a><a href="#partners" onClick="{{closeMenu}}">{{t.navPartners}}</a><a href="careers.html" onClick="{{closeMenu}}">{{t.navCareers}}</a><a href="#contact" onClick="{{closeMenu}}">{{t.navContact}}</a>
   </nav>
-  <div style="display: flex; gap: 2px; background: #EEF6EE; border-radius: 999px; padding: 4px">
-    <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
-      <button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" lang="{{l.id}}" style="font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: {{l.bg}}; color: {{l.fg}}; cursor: pointer">{{l.label}}</button>
-    </sc-for>
+  <div class="lang" onKeyDown="{{langKey}}" onBlur="{{langBlur}}">
+    <button type="button" aria-expanded="{{langOpen}}" aria-label="{{langLabel}}" onClick="{{toggleLang}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.500 2.500 3.800 5.600 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.600-3.800-9S9.500 5.500 12 3z"></path></svg><span class="ln">{{langName}}</span><span class="ls">{{langShort}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <sc-if value="{{langOpen}}" hint-placeholder-val="{{false}}"><div class="langs">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" lang="{{l.id}}"><span>{{l.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button></sc-for>
+    </div></sc-if>
   </div>
 </header>
 
@@ -325,7 +337,7 @@ section[id],footer{scroll-margin-top:110px}
   </div>
   <div style="border-top: 1px solid #68BE67; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; font-size: 15px">
     <span>© Green Agro Solutions PLC (Lersha)</span>
-    <nav style="display: flex; flex-wrap: wrap; gap: 24px"><a href="solutions.html">{{t.navServices}}</a><a href="#how">{{t.navHow}}</a><a href="#partners">{{t.navPartners}}</a></nav>
+    <nav style="display: flex; flex-wrap: wrap; gap: 24px"><a href="solutions.html">{{t.navServices}}</a><a href="#how">{{t.navHow}}</a><a href="#partners">{{t.navPartners}}</a><a href="careers.html">{{t.navCareers}}</a></nav>
   </div>
 </footer>
 </div>
@@ -364,11 +376,11 @@ componentWillUnmount() { clearTimeout(this.timer); if (this.io) this.io.disconne
 renderVals() {
 const ICONS = {"services": ["M12 21v-9M12 12c0-4-3-7-8-7 0 5 3 7 8 7zM12 15c0-3 2.5-6 8-6 0 4-3 6-8 6z", "M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z", "M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18", "M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"], "steps": ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6", "M4 18a8 8 0 1 1 16 0M12 18l4-5", "M2 6h12v10H2zM14 10h4l4 3v3h-8M6 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1", "M5 19c0-9 5-14 15-14 0 10-5 14-12 14M5 21c1-5 4-8 9-10"]};
 const VIDEO = { en: ['Pause background video', 'Play background video'], am: ['የጀርባ ቪዲዮውን አቁም', 'የጀርባ ቪዲዮውን አጫውት'], om: ['Viidiyoo duubaa dhaabi', 'Viidiyoo duubaa taphachiisi'] };
-const lang = (this.state && this.state.lang) || 'en';
+const lang = (this.state && this.state.lang) || (() => { try { const x = localStorage.getItem('lersha-lang'); return ['en', 'am', 'om'].includes(x) ? x : 'en'; } catch (e) { return 'en'; } })();
 const copy = {
 en: {
 skip:'Skip to content', soonLabel:'Coming soon', pause:'Pause scrolling', play:'Resume scrolling', heroAlt:'A smiling woman farmer standing in her field', finTitle:'Financial institution partners', orgTitle:'Programme and business partners',
-navServices:'Services', navHow:'How it works', navPartners:'Partners', navContact:'Contact',
+navCareers:'Careers', navServices:'Services', navHow:'How it works', navPartners:'Partners', navContact:'Contact',
 h1a:'Inputs, advice, finance and markets for ', h1b:'farmers and pastoralists', h1c:'',
 lead:'Digital tools, delivered through local agents. Lersha connects rural producers with lenders, input suppliers, advisory services and buyers across Ethiopia.',
 cta1:'Partner with us', cta2:'See our services',
@@ -401,7 +413,7 @@ contactTitle:'Work with Lersha', contactText:'Tell us who you are and what you n
 },
 am: {
 skip:'ወደ ዋናው ይዘት ዝለል', soonLabel:'በቅርቡ የሚጀመር', pause:'እንቅስቃሴውን አቁም', play:'እንቅስቃሴውን ቀጥል', heroAlt:'በእርሻዋ ውስጥ ቆማ ፈገግ የምትል ሴት አርሶ አደር', finTitle:'አጋር የፋይናንስ ተቋማት', orgTitle:'የፕሮግራም እና የንግድ አጋሮች',
-navServices:'አገልግሎቶች', navHow:'እንዴት ይሠራል', navPartners:'አጋሮች', navContact:'ያግኙን',
+navCareers:'የሥራ ዕድሎች', navServices:'አገልግሎቶች', navHow:'እንዴት ይሠራል', navPartners:'አጋሮች', navContact:'ያግኙን',
 h1a:'', h1b:'ለአርሶ አደሮች እና ለአርብቶ አደሮች', h1c:' ግብዓት፣ ምክር፣ ፋይናንስ እና ገበያ',
 lead:'በአካባቢ ወኪሎች የሚደርሱ ዲጂታል መሣሪያዎች። Lersha በመላው ኢትዮጵያ የገጠር አምራቾችን ከአበዳሪዎች፣ ከግብዓት አቅራቢዎች፣ ከምክር አገልግሎት እና ከገዢዎች ጋር ያገናኛል።',
 cta1:'አጋር ይሁኑ', cta2:'አገልግሎቶቻችንን ይመልከቱ',
@@ -434,7 +446,7 @@ contactTitle:'ከ Lersha ጋር ይሥሩ', contactText:'ማንነትዎንና �
 },
 om: {
 skip:'Gara qabiyyee ijootti darbaa', soonLabel:'Dhiyootti kan eegalu', pause:'Sochii dhaabi', play:'Sochii itti fufi', heroAlt:'Dubartii qonnaan bultuu maasii ishee keessa dhaabbattee kolfitu', finTitle:'Michoota dhaabbilee faayinaansii', orgTitle:'Michoota sagantaa fi daldalaa',
-navServices:'Tajaajiloota', navHow:'Akkaataa hojii', navPartners:'Michoota', navContact:'Nu quunnamaa',
+navCareers:'Carraa hojii', navServices:'Tajaajiloota', navHow:'Akkaataa hojii', navPartners:'Michoota', navContact:'Nu quunnamaa',
 h1a:'Galtee, gorsa, faayinaansii fi gabaa ', h1b:'qonnaan bultootaa fi horsiisee bultootaaf', h1c:'',
 lead:'Meeshaalee dijitaalaa karaa bakka bu’oota naannootiin dhiyaatan. Lersha oomishtoota baadiyyaa guutuu Itoophiyaatti liqeessitoota, dhiyeessitoota galtee, tajaajila gorsaa fi bittoota waliin wal qunnamsiisa.',
 cta1:'Michuu keenya ta’aa', cta2:'Tajaajila keenya ilaalaa',
@@ -466,10 +478,13 @@ fName:'Maqaa', mapTitle:'Waajjira keenya argadhaa', mapLink:'Google Maps irratti
 contactTitle:'Lersha waliin hojjedhaa', contactText:'Eenyu akka taatanii fi maal akka barbaaddan nutti himaa.', address:'Finfinnee, Itoophiyaa'
 }
 };
-const langs = [['en','English'],['am','አማርኛ'],['om','Afaan Oromoo']].map(([id,label]) => ({ id, label, on: lang===id, bg: lang===id ? '#377137' : 'transparent', fg: lang===id ? '#FFFFFF' : '#377137', pick: () => this.setState({ lang: id }) }));
+const langs = [['en','English'],['am','አማርኛ'],['om','Afaan Oromoo']].map(([id,label]) => ({ id, label, on: lang===id, pick: () => { try { localStorage.setItem('lersha-lang', id); } catch (e) {} this.setState({ lang: id, langOpen: false }); } }));
+const langOpen = !!(this.state && this.state.langOpen), langName = langs.find((l) => l.on).label;
+const langLabel = { en: 'Language', am: 'ቋንቋ', om: 'Afaan' }[lang] + ': ' + langName;
+const langKey = (e) => { if (e.key === 'Escape') this.setState({ langOpen: false }); }, langBlur = (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) this.setState({ langOpen: false }); };
 const paused = !!(this.state && this.state.paused);
 const open = !!(this.state && this.state.open);
-return { menuOpen: open, navClass: open ? 'open' : '', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }), videoIcon: (this.state && this.state.vp) ? '▶' : '❚❚', videoLabel: (this.state && this.state.vp) ? VIDEO[lang][1] : VIDEO[lang][0], toggleVideo: (e) => { const v = e.currentTarget.parentNode.querySelector('video'); if (!v) return; if (v.paused) v.play(); else v.pause(); this.setState({ vp: v.paused }); }, lang, t: Object.assign({}, copy[lang], { services: copy[lang].services.map((x, i) => Object.assign({ d: ICONS.services[i] }, x)), steps: copy[lang].steps.map((x, i) => Object.assign({ d: ICONS.steps[i] }, x)) }), langs, playState: paused ? 'paused' : 'running', toggleLabel: paused ? copy[lang].play : copy[lang].pause, toggle: () => this.setState({ paused: !paused }) };
+return { langOpen, langName, langShort: { en: "EN", am: "አማ", om: "OM" }[lang], langLabel, langKey, langBlur, toggleLang: () => this.setState({ langOpen: !langOpen, open: false }), menuOpen: open, navClass: open ? 'open' : '', toggleMenu: () => this.setState({ open: !open }), closeMenu: () => this.setState({ open: false }), videoIcon: (this.state && this.state.vp) ? '▶' : '❚❚', videoLabel: (this.state && this.state.vp) ? VIDEO[lang][1] : VIDEO[lang][0], toggleVideo: (e) => { const v = e.currentTarget.parentNode.querySelector('video'); if (!v) return; if (v.paused) v.play(); else v.pause(); this.setState({ vp: v.paused }); }, lang, t: Object.assign({}, copy[lang], { services: copy[lang].services.map((x, i) => Object.assign({ d: ICONS.services[i] }, x)), steps: copy[lang].steps.map((x, i) => Object.assign({ d: ICONS.steps[i] }, x)) }), langs, playState: paused ? 'paused' : 'running', toggleLabel: paused ? copy[lang].play : copy[lang].pause, toggle: () => this.setState({ paused: !paused }) };
 }
 }
 </script>
