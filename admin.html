@@ -151,9 +151,17 @@ section[id],footer{scroll-margin-top:110px}
 .field .err{color:#8C1D0F;font-weight:700}
 .btn.red{border-color:#8C1D0F;color:#8C1D0F;background:#FFFFFF}.btn.red:hover{background:#8C1D0F;color:#FFFFFF}
 @media (max-width:599px){.aform{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+@media (min-width:1100px){[lang=om] .film .hero-in{max-width:900px}}
+@media (min-width:1100px) and (max-width:1365px),(min-width:1100px) and (max-height:800px){.fit{zoom:.92}}
+@media (min-width:1100px) and (max-height:700px){.fit{zoom:.85}}
+@media (min-width:1700px) and (min-height:850px){.fit{zoom:1.12}}
+@media (min-width:2200px) and (min-height:1100px){.fit{zoom:1.45}}
+@media (min-width:1100px) and (max-height:800px){.film{min-height:600px;padding-top:64px;padding-bottom:120px}.dark:not(.film):has(>.hero-in){padding-top:56px!important}.sec{padding-top:88px}}
+@media (min-width:1100px) and (max-height:700px){.film{min-height:560px;padding-top:56px;padding-bottom:112px}}
+@media (min-width:1100px) and (max-height:620px){.film{min-height:0;padding-top:48px;padding-bottom:104px}.hero-in{gap:22px}}
 </style>
 </helmet>
-<div style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55; min-height: 100vh">
+<div class="fit" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55; min-height: 100vh">
 <header class="top">
   <a href="index.html" style="display: block; padding: 3px 0"><img src="assets/lersha-logo.png" alt="Lersha" width="128" height="39" style="display: block"></a>
   <div class="acts"><a class="btn line small" href="careers.html">View careers page</a><sc-if value="{{inside}}" hint-placeholder-val="{{true}}"><button type="button" class="btn line small" onClick="{{signOut}}">Sign out</button></sc-if></div>

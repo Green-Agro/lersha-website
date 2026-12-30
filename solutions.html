@@ -164,9 +164,17 @@ section[id],footer{scroll-margin-top:110px}
 @media (max-width:999px){.svc{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center;padding:28px 20px;min-height:0}.caps{width:100%}.phone{max-width:248px}.tabs{margin-left:12px;margin-right:12px}.tabs button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.phone,.phone img,.panelin{animation:none;transition:none}.phone:hover{transform:none}}
+@media (min-width:1100px){[lang=om] .film .hero-in{max-width:900px}}
+@media (min-width:1100px) and (max-width:1365px),(min-width:1100px) and (max-height:800px){.fit{zoom:.92}}
+@media (min-width:1100px) and (max-height:700px){.fit{zoom:.85}}
+@media (min-width:1700px) and (min-height:850px){.fit{zoom:1.12}}
+@media (min-width:2200px) and (min-height:1100px){.fit{zoom:1.45}}
+@media (min-width:1100px) and (max-height:800px){.film{min-height:600px;padding-top:64px;padding-bottom:120px}.dark:not(.film):has(>.hero-in){padding-top:56px!important}.sec{padding-top:88px}}
+@media (min-width:1100px) and (max-height:700px){.film{min-height:560px;padding-top:56px;padding-bottom:112px}}
+@media (min-width:1100px) and (max-height:620px){.film{min-height:0;padding-top:48px;padding-bottom:104px}.hero-in{gap:22px}}
 </style>
 </helmet>
-<div lang="{{lang}}" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55">
+<div class="fit" lang="{{lang}}" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55">
 <a class="skip" href="#main">{{t.skip}}</a>
 
 <header class="top">

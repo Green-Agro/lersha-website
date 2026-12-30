@@ -137,9 +137,17 @@ section[id],footer{scroll-margin-top:110px}
 @media (max-width:599px){.lang>button{padding:0 8px;gap:6px}.ln{display:none}.ls{display:inline}}
 @media (max-width:599px) and (prefers-reduced-motion:reduce){.track ul{gap:12px}.track li{width:calc(50% - 6px)}}
 @media (prefers-reduced-motion:reduce){.hero-in>*,.stats{animation:none}.tile,.btn,.arrow{transition:none}.tile:hover,.btn:hover,.tile:hover .arrow{transform:none}.car .track{animation:none;width:auto}.track ul{flex-wrap:wrap;padding:0}.track ul[aria-hidden],.pause,.film>button{display:none}}
+@media (min-width:1100px){[lang=om] .film .hero-in{max-width:900px}}
+@media (min-width:1100px) and (max-width:1365px),(min-width:1100px) and (max-height:800px){.fit{zoom:.92}}
+@media (min-width:1100px) and (max-height:700px){.fit{zoom:.85}}
+@media (min-width:1700px) and (min-height:850px){.fit{zoom:1.12}}
+@media (min-width:2200px) and (min-height:1100px){.fit{zoom:1.45}}
+@media (min-width:1100px) and (max-height:800px){.film{min-height:600px;padding-top:64px;padding-bottom:120px}.dark:not(.film):has(>.hero-in){padding-top:56px!important}.sec{padding-top:88px}}
+@media (min-width:1100px) and (max-height:700px){.film{min-height:560px;padding-top:56px;padding-bottom:112px}}
+@media (min-width:1100px) and (max-height:620px){.film{min-height:0;padding-top:48px;padding-bottom:104px}.hero-in{gap:22px}}
 </style>
 </helmet>
-<div lang="{{lang}}" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55">
+<div class="fit" lang="{{lang}}" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55">
 <a class="skip" href="#main">{{t.skip}}</a>
 
 <header class="top">

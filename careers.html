@@ -148,9 +148,17 @@ section[id],footer{scroll-margin-top:110px}
 .jobbody ul{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
 .jobbody li::marker{color:var(--green)}
 @media (max-width:599px){.job{padding:24px 20px}}
+@media (min-width:1100px){[lang=om] .film .hero-in{max-width:900px}}
+@media (min-width:1100px) and (max-width:1365px),(min-width:1100px) and (max-height:800px){.fit{zoom:.92}}
+@media (min-width:1100px) and (max-height:700px){.fit{zoom:.85}}
+@media (min-width:1700px) and (min-height:850px){.fit{zoom:1.12}}
+@media (min-width:2200px) and (min-height:1100px){.fit{zoom:1.45}}
+@media (min-width:1100px) and (max-height:800px){.film{min-height:600px;padding-top:64px;padding-bottom:120px}.dark:not(.film):has(>.hero-in){padding-top:56px!important}.sec{padding-top:88px}}
+@media (min-width:1100px) and (max-height:700px){.film{min-height:560px;padding-top:56px;padding-bottom:112px}}
+@media (min-width:1100px) and (max-height:620px){.film{min-height:0;padding-top:48px;padding-bottom:104px}.hero-in{gap:22px}}
 </style>
 </helmet>
-<div lang="{{lang}}" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55">
+<div class="fit" lang="{{lang}}" style="font-family: 'Manrope', 'Noto Sans Ethiopic', sans-serif; color: #1E2B1F; background: #FFFFFF; line-height: 1.55">
 <a class="skip" href="#main">{{t.skip}}</a>
 
 <header class="top">
