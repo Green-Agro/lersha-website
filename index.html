@@ -336,6 +336,7 @@ section[id],footer{scroll-margin-top:110px}
       <h2>{{t.contactTitle}}</h2>
       <p class="lead">{{t.contactText}}</p>
       <ul class="reach">
+        <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"></path></svg></span><a href="tel:7860">{{t.dial}}</a></li>
         <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"></path></svg></span><a href="tel:+251961006761">+251 961 006 761</a></li>
         <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"></path></svg></span><a href="tel:+251116683435">+251 11 668 3435</a></li>
         <li><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg></span><a href="mailto:contact@lersha.com">contact@lersha.com</a></li>
@@ -396,6 +397,7 @@ const VIDEO = { en: ['Pause background video', 'Play background video'], am: ['�
 const lang = (this.state && this.state.lang) || (() => { try { const x = localStorage.getItem('lersha-lang'); return ['en', 'am', 'om'].includes(x) ? x : 'en'; } catch (e) { return 'en'; } })();
 const copy = {
 en: {
+dial:'Farmer call center: 7860',
 skip:'Skip to content', soonLabel:'Coming soon', pause:'Pause scrolling', play:'Resume scrolling', heroAlt:'A smiling woman farmer standing in her field', finTitle:'Financial institution partners', orgTitle:'Programme and business partners',
 navCareers:'Careers', navServices:'Services', navHow:'How it works', navPartners:'Partners', navContact:'Contact',
 h1a:'Inputs, advice, finance and markets for ', h1b:'farmers and pastoralists', h1c:'',
@@ -429,6 +431,7 @@ fName:'Name', mapTitle:'Find our office', mapLink:'Open in Google Maps', menu:'M
 contactTitle:'Work with Lersha', contactText:'Tell us who you are and what you need.', address:'Addis Ababa, Ethiopia'
 },
 am: {
+dial:'የአርሶ አደሮች ጥሪ ማዕከል፦ 7860',
 skip:'ወደ ዋናው ይዘት ዝለል', soonLabel:'በቅርቡ የሚጀመር', pause:'እንቅስቃሴውን አቁም', play:'እንቅስቃሴውን ቀጥል', heroAlt:'በእርሻዋ ውስጥ ቆማ ፈገግ የምትል ሴት አርሶ አደር', finTitle:'አጋር የፋይናንስ ተቋማት', orgTitle:'የፕሮግራም እና የንግድ አጋሮች',
 navCareers:'የሥራ ዕድሎች', navServices:'አገልግሎቶች', navHow:'እንዴት ይሠራል', navPartners:'አጋሮች', navContact:'ያግኙን',
 h1a:'', h1b:'ለአርሶ አደሮች እና ለአርብቶ አደሮች', h1c:' ግብዓት፣ ምክር፣ ፋይናንስ እና ገበያ',
@@ -462,6 +465,7 @@ fName:'ስም', mapTitle:'ቢሯችንን ያግኙ', mapLink:'በ Google Maps �
 contactTitle:'ከ Lersha ጋር ይሥሩ', contactText:'ማንነትዎንና ፍላጎትዎን ይንገሩን።', address:'አዲስ አበባ፣ ኢትዮጵያ'
 },
 om: {
+dial:'Wiirtuu bilbilaa qonnaan bultootaa: 7860',
 skip:'Gara qabiyyee ijootti darbaa', soonLabel:'Dhiyootti kan eegalu', pause:'Sochii dhaabi', play:'Sochii itti fufi', heroAlt:'Dubartii qonnaan bultuu maasii ishee keessa dhaabbattee kolfitu', finTitle:'Michoota dhaabbilee faayinaansii', orgTitle:'Michoota sagantaa fi daldalaa',
 navCareers:'Carraa hojii', navServices:'Tajaajiloota', navHow:'Akkaataa hojii', navPartners:'Michoota', navContact:'Nu quunnamaa',
 h1a:'Galtee, gorsa, faayinaansii fi gabaa ', h1b:'qonnaan bultootaa fi horsiisee bultootaaf', h1c:'',
